@@ -51,20 +51,28 @@ class Generation:
                 match c:
                     case 0:
                         crossover[i].centerSize=crossover[i].chromosome[c]
+                        crossover[len(crossover)-i-1].centerSize=temp
                     case 1:
                         crossover[i].centerR=crossover[i].chromosome[c]
+                        crossover[len(crossover)-i-1].centerR=temp
                     case 2:
                         crossover[i].centerG=crossover[i].chromosome[c]
+                        crossover[len(crossover)-i-1].centerG=temp
                     case 3:
                         crossover[i].centerB=crossover[i].chromosome[c]
+                        crossover[len(crossover)-i-1].centerB=temp
                     case 4:
                         crossover[i].petalR=crossover[i].chromosome[c]
+                        crossover[len(crossover)-i-1].petalR=temp
                     case 5:
                         crossover[i].petalG=crossover[i].chromosome[c]
+                        crossover[len(crossover)-i-1].petalG=temp
                     case 6:
                         crossover[i].petalB=crossover[i].chromosome[c]
-                    case _:
+                        crossover[len(crossover)-i-1].petalB=temp
+                    case 7:
                         crossover[i].numberPetals=crossover[i].chromosome[c]
+                        crossover[len(crossover)-i-1].numberPetals=temp
                     
 
 
@@ -83,6 +91,7 @@ class Generation:
         
         generationNumber+=1
         duplicated= Generation.selection(fitness,population)
+        Generation.printpopulation(duplicated)
         crossover= Generation.crossover(duplicated)
         return crossover, populationSize, generationNumber
     
