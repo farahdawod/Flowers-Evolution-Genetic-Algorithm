@@ -25,7 +25,7 @@ class ShapeHoverApp:
             self.root, 
             text="Update & Redraw", 
             command=self.update_and_redraw,
-            width=10,
+            width=20,
             height=5
         )
         self.update_button.pack(pady=20)
