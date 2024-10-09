@@ -1,16 +1,9 @@
-import numpy as np
 import random;
 from flower import Flower;
-import tkinter as tk
-import copy
-#from main2 import Main
-#from main2 import Main
+
 class Generation:
 
-    
-
     def selection(fitness, population):
-
         fittest=0
         index=0
         selected=[0]* (len(population)//2)
@@ -31,18 +24,13 @@ class Generation:
 
         return duplicated   
 
-    def crossover(population):
-        
-        #print(crossoverPoint)
+    def crossover(population):   
         crossover=[0]* len(population)
         for i in range(len(crossover)):
             crossover[i]=Flower(population[i].centerSize,population[i].centerR,
                                 population[i].centerG,population[i].centerB,
                                 population[i].petalR, population[i].petalG,
                                 population[i].petalB,population[i].numberPetals)
-            
-       # crossover=copy.deepcopy(population)
-
         
         index1=0
         index2=0
@@ -54,7 +42,7 @@ class Generation:
             while(index1==index2):
                 index1=random.randint(0,len(crossover)-1)
                 index2=random.randint(0,len(crossover)-1)
-           # print(f"{index1} and {index2} will  crossover at {crossoverPoint}")
+
             for c in range(crossoverPoint, len(crossover[0].chromosome)):
                 temp=crossover[index1].chromosome[c]
                 crossover[index1].chromosome[c]=crossover[index2].chromosome[c]
@@ -86,32 +74,15 @@ class Generation:
                         crossover[index1].numberPetals=crossover[index1].chromosome[c]
                         crossover[index2].numberPetals=temp
                     
-
-
-
-        #    temp=population[i].chromosome[crossoverPoint]
-        #    population[i].chromosome[crossoverPoint]=population[len(population)-i-1].chromosome[crossoverPoint]
-        #    population[i].numberPetals= population[i].chromosome[crossoverPoint]
-        #    population[len(population)-i-1].chromosome[crossoverPoint]=temp
-        #    population[len(population)-i-1].numberPetals=temp
-       # print("before crossover")
-        #Generation.printpopulation(population)
-       # print("after crossover")
-       # Generation.printpopulation(crossover)
         return crossover
-
-
 
     def regenerate(population, fitness, generationNumber, populationSize):
         
         generationNumber+=1
         mutationRate=0.05
         duplicated= Generation.selection(fitness,population)
-        #Generation.printpopulation(duplicated)
         crossover= Generation.crossover(duplicated)
         mutation=Generation.mutate(crossover,mutationRate)
-        print("after mutation in regenerate method")
-        Generation.printpopulation(mutation)
         return mutation, populationSize, generationNumber
     
     def printpopulation(population):
@@ -135,18 +106,11 @@ class Generation:
                                 population[i].petalR, population[i].petalG,
                                 population[i].petalB,population[i].numberPetals)
         for i in range(len(population)) :
-            # Iterate through each gene (flower attributes) and apply mutation based on the mutation rate
-            for j in range(len(mutation[i].chromosome)):  # Assuming chromosome holds the flower's genes
-                if random.random() < mutation_rate:  # Decide whether to mutate this gene
-                    print(f"before mutation {mutation[i].chromosome} . flower{i}")
+            for j in range(len(mutation[i].chromosome)):
+                if random.random() < mutation_rate: 
                     flowerMutated = Generation.mutate_gene(mutation[i], j)
-                    print(f"gene mutated {j} in flower {flowerMutated.chromosome}")
                     mutation[i]=flowerMutated
                 
-                  
-
-        print("before mutation")
-        Generation.printpopulation(population)
         return mutation
 
     

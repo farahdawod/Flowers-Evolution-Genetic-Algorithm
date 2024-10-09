@@ -1,4 +1,3 @@
-import numpy as np
 import random;
 from flower import Flower;
 from ui import ShapeHoverApp;
@@ -33,14 +32,10 @@ class Main:
             for j in range(8):
                 print(f"chromosome: {population[i].chromosome[j]}")
 
-
     def create_app(populationSize,population):
         root = tk.Tk()
         app = ShapeHoverApp(root, populationSize, population)
         root.mainloop()
-
-
-
 
     initialize(population)
     printpopulation(population)

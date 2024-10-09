@@ -9,7 +9,6 @@ class ShapeHoverApp:
         self.root.title("Flower Generation")
         self.flowers= population
 
-       # self.generation=Generation()
         self.generationNumber= 0
         self.populationSize=populationSize
 
@@ -37,7 +36,6 @@ class ShapeHoverApp:
 
 
     def update_and_redraw(self):
-        print("button clicked")
         population,populationSize,generationNumber= Generation.regenerate(self.population, self.total_hover_times,self.generationNumber,self.populationSize)
         self.population=population
         self.populationSize=populationSize
@@ -49,7 +47,7 @@ class ShapeHoverApp:
 
     def draw(self):
 
-         # draw a rectangle
+        # draw a rectangle
         self.canvas.delete("all")
         self.canvas.create_text(250, 350, text=f"Generation: {self.generationNumber}", font=("Helvetica", 14), fill="blue")
         x1=10
@@ -66,9 +64,6 @@ class ShapeHoverApp:
             self.canvas.tag_bind(rect_id, '<Leave>', self.on_leave(i)) 
             x1= x2+20
             x2= x1+width
-         
-
-
 
     def rgb_to_hex(self, r, g, b):
         return f'#{r:02x}{g:02x}{b:02x}'
@@ -106,13 +101,6 @@ class ShapeHoverApp:
         
         # drawing flower center
         self.canvas.create_oval(bounding_box, fill=centerColour, outline=centerColour)
-       
-      
-
-
-
-
-
 
     def on_enter(self, index):
 
@@ -135,9 +123,3 @@ class ShapeHoverApp:
     def update_hover_time_label(self):
         hover_time_text = ", ".join([f"{t:.2f}s" for t in self.total_hover_times])
         self.hover_time_label.config(text=f"Hover times: {hover_time_text}")
-
-#if __name__ == "__main__":
-#    root = tk.Tk()
-
-#    app = ShapeHoverApp(root, , [])
-#    root.mainloop()
